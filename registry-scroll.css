@@ -1,0 +1,137 @@
+.registry--scrollable {
+  --shadow-suggest: 0 4px 15px 0 rgb(0 0 0 / 12%);
+  --registry-scroll-lift: 0px;
+  --registry-toolbar-inset: 16px;
+  --registry-toolbar-height: 24px;
+  --registry-table-gap: 12px;
+  --registry-scrollbar-top: 80px;
+  --registry-sticky-gap: calc(var(--registry-table-gap) - 4px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+}
+
+.registry--scrollable[hidden] { display: none; }
+
+.registry__scroll-controls {
+  position: sticky;
+  top: var(--registry-toolbar-inset);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--registry-toolbar-height);
+  margin-bottom: var(--registry-table-gap);
+  padding: 0 20px;
+  background: var(--surface);
+}
+
+.registry__scroll-controls::before,
+.registry__scroll-controls::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  background: var(--surface);
+  pointer-events: none;
+  content: "";
+}
+
+.registry__scroll-controls::before {
+  bottom: 100%;
+  height: var(--registry-toolbar-inset);
+}
+
+.registry__scroll-controls::after {
+  top: 100%;
+  height: var(--registry-sticky-gap);
+}
+
+.registry__scroll-records {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+
+.registry__scroll-records::before {
+  display: block;
+  height: var(--registry-toolbar-inset);
+  content: "";
+}
+
+.registry__scroll-records .registry-table thead {
+  position: sticky;
+  top: calc(var(--registry-toolbar-inset) + var(--registry-toolbar-height) + var(--registry-sticky-gap));
+  z-index: 4;
+  background: var(--surface);
+}
+
+.registry--scrollable::after,
+.registry__scroll-records .registry-table thead::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 40px;
+  box-shadow: var(--shadow-suggest);
+  clip-path: inset(100% 0 -24px);
+  pointer-events: none;
+  content: "";
+  visibility: hidden;
+}
+
+.registry--scrollable::after {
+  z-index: 6;
+  transform: scaleY(-1);
+  transform-origin: center bottom;
+}
+
+.registry--scrollable[data-more="true"]::after,
+.registry--scrollable[data-scrolled="true"] thead::after { visibility: visible; }
+
+.registry-scrollbar {
+  position: absolute;
+  z-index: 7;
+  top: calc(var(--registry-scrollbar-top) - var(--registry-scroll-lift));
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.registry--scrollable:hover .registry-scrollbar,
+.registry-scrollbar:focus-within,
+.registry-scrollbar--dragging { visibility: visible; }
+
+.registry-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: min(58px, 100%);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.registry-scrollbar__thumb::before {
+  position: absolute;
+  inset: 8px 2px 8px auto;
+  width: 4px;
+  border-radius: 2px;
+  background: rgb(205 205 205 / 80%);
+  content: "";
+}
+
+.registry-scrollbar__thumb:is(:hover, :focus-visible),
+.registry-scrollbar--dragging .registry-scrollbar__thumb { width: 16px; }
+.registry-scrollbar--dragging .registry-scrollbar__thumb { cursor: grabbing; }
+.registry-scrollbar__thumb:is(:hover, :focus-visible)::before,
+.registry-scrollbar--dragging .registry-scrollbar__thumb::before {
+  width: 12px;
+  border-radius: 6px;
+  background: rgb(196 196 196 / 80%);
+}

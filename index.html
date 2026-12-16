@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Участки · Presto</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="registry-scroll.css">
+    <link rel="stylesheet" href="positions.css">
+    <link rel="stylesheet" href="sales-points.css">
+    <script defer src="components.js"></script>
+    <script defer src="area-dialog.js"></script>
+    <script defer src="positions-data.js"></script>
+    <script defer src="sales-points-data.js"></script>
+    <script defer src="areas-data.js"></script>
+    <script defer src="positions-grouping.js"></script>
+    <script defer src="positions-groups.js"></script>
+    <script defer src="registry-scroll.js"></script>
+    <script defer src="sales-points-popup.js"></script>
+    <script defer src="sales-points.js"></script>
+    <script defer src="positions.js"></script>
+    <script defer src="areas.js"></script>
+  </head>
+  <body>
+    <svg class="row-action-filters" width="0" height="0" aria-hidden="true">
+      <filter id="row-delete-hover" color-interpolation-filters="sRGB">
+        <feFlood flood-color="#e50c00"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="row-secondary-action-hover" color-interpolation-filters="sRGB">
+        <feFlood flood-color="#1e5391"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </svg>
+    <main class="workspace" aria-label="Участки">
+      <picture class="workspace__sidebar">
+        <source media="(min-resolution: 1.5dppx)" srcset="assets/sidebar@3x.png">
+        <img src="assets/sidebar.png" width="200" height="768" alt="Производство → Участки">
+      </picture>
+      <section class="workspace__content" id="areas-page" aria-label="Список участков">
+        <header class="workspace__toolbar" id="areas-toolbar"></header>
+        <div class="registry" id="areas-registry"></div>
+      </section>
+      <section class="workspace__content positions-page" id="positions-page" aria-label="Карточка участка" hidden></section>
+      <aside class="system-panel" aria-label="Панель действий">
+        <span class="system-panel__item system-panel__presence">
+          <img src="assets/presence.svg" width="32" height="32" alt="">
+        </span>
+        <span class="system-panel__item system-panel__link" id="areas-system-link">
+          <img src="assets/link.svg" width="18" height="18" alt="">
+        </span>
+        <div id="positions-system-actions" hidden></div>
+        <span class="system-panel__item system-panel__phone">
+          <img src="assets/phone.svg" width="16" height="16" alt="">
+        </span>
+        <span class="system-panel__item system-panel__chat">
+          <img src="assets/chat.svg" width="16" height="15" alt="">
+        </span>
+        <span class="system-panel__item system-panel__help"></span>
+      </aside>
+    </main>
+    <dialog class="area-dialog" id="area-dialog" aria-labelledby="area-dialog-heading">
+      <form class="area-dialog__surface" novalidate>
+        <header class="area-dialog__header">
+          <h1 class="area-dialog__heading" id="area-dialog-heading"></h1>
+          <div class="area-dialog__commands">
+            <button type="submit" class="area-dialog__confirm" aria-label="Сохранить">
+              <img src="assets/area-dialog-check.svg" width="14" height="11" alt="">
+            </button>
+            <button type="button" class="area-dialog__close" aria-label="Закрыть"></button>
+          </div>
+        </header>
+        <div class="area-dialog__fields">
+          <div class="area-dialog__field-row">
+            <div class="area-dialog__field">
+              <label for="area-dialog-name">Название<span class="area-dialog__required" aria-hidden="true"> *</span></label>
+              <input id="area-dialog-name" class="area-dialog__input" type="text" autocomplete="off"
+                placeholder="Должно быть уникальным" required autofocus>
+            </div>
+            <div class="area-dialog__minutes">
+              <div class="area-dialog__field">
+                <label for="area-dialog-minutes">Готовность</label>
+                <input id="area-dialog-minutes" class="area-dialog__input" type="number" step="any"
+                  aria-describedby="area-dialog-unit">
+              </div>
+              <span id="area-dialog-unit">мин</span>
+            </div>
+          </div>
+          <fieldset id="area-dialog-sales-points" class="area-dialog__sales-points">
+            <legend>Точки продаж</legend>
+            <div class="area-dialog__radio-group">
+              <label class="area-dialog__radio">
+                <input type="radio" name="sales-points" value="all" checked>
+                <span>Добавить все (<span id="area-dialog-sales-count"></span>)</span>
+              </label>
+              <label class="area-dialog__radio">
+                <input type="radio" name="sales-points" value="manual">
+                <span>Внести вручную</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="area-dialog__error" hidden>
+          <div class="area-dialog__error-content">
+            <p id="area-dialog-name-error">
+              <span role="alert">Такой участок уже есть, введите<br><span class="area-dialog__error-instruction"></span></span><span class="area-dialog__error-link"><br><a></a></span>
+            </p>
+            <button type="button" class="area-dialog__error-close" aria-label="Закрыть подсказку"></button>
+          </div>
+          <img class="area-dialog__error-nose" src="assets/area-dialog-error-nose.svg" alt="">
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
