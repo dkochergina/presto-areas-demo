@@ -369,8 +369,8 @@ button, input { font: inherit; letter-spacing: inherit; }
 .area-dialog__input:focus { outline: none; }
 .area-dialog__input::placeholder { color: rgb(137 145 169 / 60%); opacity: 1; }
 
-.area-dialog__minutes { display: flex; align-items: flex-end; gap: 4px; }
-.area-dialog__minutes .area-dialog__field { width: 68px; }
+.area-dialog__minutes { display: flex; align-items: flex-end; gap: 4px; width: 80px; }
+.area-dialog__minutes .area-dialog__field { flex: 1; min-width: 0; }
 .area-dialog__minutes span { width: 27px; padding-bottom: 3px; color: var(--label); }
 .area-dialog__minutes input { appearance: textfield; }
 .area-dialog__minutes input::-webkit-inner-spin-button { appearance: none; }
@@ -432,8 +432,8 @@ button, input { font: inherit; letter-spacing: inherit; }
   overflow-wrap: anywhere;
 }
 
-.area-dialog__error a { color: #2562aa; }
-.area-dialog__error a:hover { color: #153f6f; }
+.area-dialog__error a { color: #2562aa; text-decoration: underline; }
+.area-dialog__error a[href]:hover { color: #153f6f; }
 
 .area-dialog__error-close {
   position: absolute;

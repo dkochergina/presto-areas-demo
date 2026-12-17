@@ -39,6 +39,11 @@
     return button;
   }
 
+  function setNumberCell(cell, value) {
+    cell.classList.toggle("registry-table__empty", value === null);
+    cell.textContent = value ?? "-";
+  }
+
   function areaRow(row, area) {
     areaRows.set(area.id, row);
     row.className = "area-row";
@@ -64,11 +69,10 @@
     name.append(title);
     row.append(name);
 
-    for (const value of [area.positions, area.locations, area.minutes]) {
+    for (const value of [area.positions, area.locations || null, area.minutes]) {
       const cell = row.insertCell();
       cell.className = "registry-table__number";
-      cell.classList.toggle("registry-table__empty", value === null);
-      cell.textContent = value ?? "-";
+      setNumberCell(cell, value);
     }
     const switchCell = row.insertCell();
     switchCell.className = "area-row__switch";
@@ -84,7 +88,7 @@
     switchCell.append(control, actions);
   }
 
-  const listSearch = searchField({ placeholder: "Найти", autofocus: true });
+  const listSearch = searchField({ placeholder: "Поиск по участкам", autofocus: true });
   document.querySelector("#areas-toolbar").append(
     actionButton({ label: "Участок", graphic: icon("add", 17, 17),
       onClick: (event) => areaDialog.open(null, event.currentTarget) }),
@@ -113,18 +117,13 @@
       row.querySelector(".switch-control").setAttribute("aria-label", name);
       row.querySelector(".area-row__action--row-delete").setAttribute("aria-label", `Удалить: ${name}`);
       row.querySelector(".area-row__action--row-edit").setAttribute("aria-label", `Редактировать: ${name}`);
-      row.cells[4].textContent = minutes ?? "-";
-      row.cells[4].classList.toggle("registry-table__empty", minutes === null);
+      setNumberCell(row.cells[4], minutes);
       placeAreaRow(row, name);
       visibleCard?.updateDetails();
       return;
     }
 
-    const salesPoints = addAllSalesPoints
-      ? demoSalesPoints.map(({ name, city, address }) => ({
-          name, city, address, warehouse: null, equipment: [], notification: "Не отправлять", active: true,
-        }))
-      : [];
+    const salesPoints = addAllSalesPoints ? createNewAreaSalesPoints() : [];
     const newArea = {
       id: crypto.randomUUID(), name, minutes, positions: null,
       locations: salesPoints.length, salesPoints, active: true, cardAvailable: true,
@@ -147,9 +146,9 @@
     if (!area) document.title = "Участки · Presto";
     visibleCard = area ? createPositionsPage(area, (active) => setActive(area, active), (count) => {
       area.locations = count;
-      areaRows.get(area.id).cells[3].textContent = count;
+      setNumberCell(areaRows.get(area.id).cells[3], count || null);
     }, tab) : null;
-    (visibleCard?.search ?? listSearch).focus({ preventScroll: true });
+    (visibleCard?.focusTarget ?? listSearch).focus({ preventScroll: true });
   }
   window.addEventListener("hashchange", showRoute);
   if (location.hash) showRoute();

@@ -1,10 +1,8 @@
 "use strict";
 
 function createSalesPointsPanel(area, onCountChange) {
-  const { actionButton, icon, registryTable, searchField, switchControl } = prestoComponents;
-  const points = area.salesPoints ??= area.id === "hot-dishes"
-    ? structuredClone(demoSalesPoints).map((point) => ({ ...point, active: true }))
-    : [];
+  const { actionButton, icon, registryEmptyState, registryTable, searchField, switchControl } = prestoComponents;
+  const points = area.salesPoints ??= area.id === "hot-dishes" ? createDemoSalesPoints() : [];
   const columns = [
     { title: "Название, адрес", width: 198 },
     { title: "Склад", width: 160 },
@@ -130,10 +128,10 @@ function createSalesPointsPanel(area, onCountChange) {
       icon("row-delete", 17, 14), () => {
         points.splice(points.indexOf(point), 1);
         row.remove();
-        records.tabIndex = points.length ? 0 : -1;
+        updateEmptyState();
         onCountChange(points.length);
         updateScroll();
-        search.focus({ preventScroll: true });
+        (points.length ? search : panel).focus({ preventScroll: true });
       }));
     const save = button("sales-point__icon sales-point__save", `Сохранить: ${point.name}`,
       icon("area-dialog-check", 14, 11), () => finishEditing(true));
@@ -267,7 +265,7 @@ function createSalesPointsPanel(area, onCountChange) {
         list.append(item);
       }
       popup.toggle(warning, {
-        kind: "warning", title: "Отключена печать на устройствах", content: list,
+        kind: "warning", title: "Отключена печать на\u00a0устройствах", content: list,
       });
     }
 
@@ -306,28 +304,45 @@ function createSalesPointsPanel(area, onCountChange) {
   panel.id = "sales-points-content";
   panel.setAttribute("role", "tabpanel");
   panel.setAttribute("aria-labelledby", "sales-points-tab");
+  panel.tabIndex = -1;
 
   const controls = document.createElement("div");
   controls.className = "registry__scroll-controls sales-points__controls";
-  const search = searchField({ placeholder: "Найти" });
+  const search = searchField({ placeholder: "Поиск по точкам" });
   search.classList.add("search-field--compact");
   const add = actionButton({ label: "Точка", graphic: icon("sales-point-add", 16, 16), variant: "filled" });
   add.disabled = true;
-  controls.append(search, add, iconButton("filter", "Фильтры", 24));
+  const filterTrigger = iconButton("filter", "Фильтры", 24, () => filter.open());
+  const filter = createSalesPointsFilter(filterTrigger);
+  controls.append(search, add, filterTrigger);
 
   const records = document.createElement("div");
   records.className = "registry__scroll-records sales-points__records";
   records.id = "sales-points-records";
-  if (points.length) records.tabIndex = 0;
-  panel.append(records);
+  records.tabIndex = 0;
+  const emptyState = registryEmptyState({
+    title: "Где работает участок",
+    description: "Добавьте к участку точки продаж, в\u00a0которых он будет работать. Для каждой из них можно отдельно назначить склад, оборудование и настроить уведомления.",
+    label: "Добавить точки",
+    illustration: "sales-points-empty",
+    size: 299,
+  });
+  panel.append(records, emptyState, filter.panel);
   const popup = createSalesPointPopup(panel, records);
   const updateScroll = addRegistryScrollbar(panel, records, {
     label: "Прокрутка таблицы точек продаж", rowHeight: 72,
   });
   const table = registryTable({ columns, label: "Точки продаж участка", rows: points, renderRow });
   records.append(controls, table);
+  updateEmptyState();
   if (points.length) document.fonts.ready.then(() => fitEquipmentLabels(table));
   return { panel, search, updateScroll };
+
+  function updateEmptyState() {
+    records.hidden = points.length === 0;
+    emptyState.hidden = !records.hidden;
+    if (records.hidden) filter.close();
+  }
 }
 
 function fitEquipmentLabels(container) {

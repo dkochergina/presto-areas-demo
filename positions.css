@@ -395,11 +395,11 @@
 .positions-side-action { padding: 0; border: 0; background: none; }
 .positions-side-action:hover { background: var(--system-button-fill); }
 .positions-side-action img { position: absolute; }
-.positions-side-action--history { top: 84px; }
-.positions-side-action--history img { left: 4.984375px; top: 5.984375px; }
 .positions-side-action--switch { top: 46px; padding: 4px; }
-.positions-side-action--link { top: 122px; }
+.positions-side-action--link { top: 84px; }
 .positions-side-action--link img { left: 7.234375px; top: 7.25px; }
+.positions-side-action--history { top: 122px; }
+.positions-side-action--history img { left: 4.984375px; top: 5.984375px; }
 .positions-side-action--edit { top: 160px; cursor: pointer; }
 .positions-side-action--edit img { left: 8px; top: 7px; }
 .positions-side-action--delete { top: 198px; }

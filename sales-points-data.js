@@ -90,3 +90,21 @@ const demoSalesPoints = [
     notification: "Задание, готовность",
   },
 ];
+
+function createDemoSalesPoints() {
+  return structuredClone(demoSalesPoints).map((point) => ({ ...point, active: true }));
+}
+
+function createNewAreaSalesPoints() {
+  const pointsWithEquipment = new Set(["Мили Кострома", "Мили Санкт-Петербург"]);
+  return createDemoSalesPoints().map((point) => {
+    const keepResources = pointsWithEquipment.has(point.name);
+    const equipment = keepResources ? point.equipment.filter((device) => !device.problem) : [];
+    return {
+      ...point,
+      warehouse: keepResources ? point.warehouse : null,
+      equipment,
+      notification: equipment.length ? "Задание, готовность" : "Не отправлять",
+    };
+  });
+}

@@ -17,6 +17,7 @@
     <script defer src="positions-groups.js"></script>
     <script defer src="registry-scroll.js"></script>
     <script defer src="sales-points-popup.js"></script>
+    <script defer src="sales-points-filter.js"></script>
     <script defer src="sales-points.js"></script>
     <script defer src="positions.js"></script>
     <script defer src="areas.js"></script>
@@ -95,7 +96,7 @@
               </label>
               <label class="area-dialog__radio">
                 <input type="radio" name="sales-points" value="manual">
-                <span>Внести вручную</span>
+                <span>Выбрать вручную</span>
               </label>
             </div>
           </fieldset>
@@ -103,7 +104,7 @@
         <div class="area-dialog__error" hidden>
           <div class="area-dialog__error-content">
             <p id="area-dialog-name-error">
-              <span role="alert">Такой участок уже есть, введите<br><span class="area-dialog__error-instruction"></span></span><span class="area-dialog__error-link"><br><a></a></span>
+              <span role="alert">Такой участок уже есть, введите<br>другое название или откройте<br><a></a></span>
             </p>
             <button type="button" class="area-dialog__error-close" aria-label="Закрыть подсказку"></button>
           </div>

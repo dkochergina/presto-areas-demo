@@ -10,9 +10,7 @@ const areaDialog = (() => {
   const salesCount = document.querySelector("#area-dialog-sales-count");
   const salesMode = form.elements["sales-points"];
   const error = dialog.querySelector(".area-dialog__error");
-  const errorInstruction = error.querySelector(".area-dialog__error-instruction");
-  const linkLine = error.querySelector(".area-dialog__error-link");
-  const existingAreaLink = linkLine.querySelector("a");
+  const existingAreaLink = error.querySelector("a");
   let editedArea;
   let returnFocus;
 
@@ -30,15 +28,11 @@ const areaDialog = (() => {
       return true;
     }
 
-    linkLine.hidden = !match.cardAvailable;
-    if (match.cardAvailable) {
-      errorInstruction.textContent = "другое название или откройте";
+    existingAreaLink.textContent = `«${match.name}»`;
+    if (match.id === "hot-dishes") {
       existingAreaLink.href = `#${match.id}`;
-      existingAreaLink.textContent = `«${match.name}»`;
     } else {
-      errorInstruction.textContent = "другое название.";
       existingAreaLink.removeAttribute("href");
-      existingAreaLink.textContent = "";
     }
     name.setAttribute("aria-invalid", "true");
     name.setAttribute("aria-describedby", "area-dialog-name-error");
@@ -91,7 +85,9 @@ const areaDialog = (() => {
     name.removeAttribute("aria-describedby");
     name.focus({ preventScroll: true });
   });
-  existingAreaLink.addEventListener("click", () => dialog.close());
+  existingAreaLink.addEventListener("click", () => {
+    if (existingAreaLink.hasAttribute("href")) dialog.close();
+  });
   dialog.querySelector(".area-dialog__close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => returnFocus?.focus({ preventScroll: true }));
 

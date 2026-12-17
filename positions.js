@@ -1,7 +1,7 @@
 "use strict";
 
 function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabFromRoute) {
-  const { actionButton, icon, registryTable, searchField, switchControl } = prestoComponents;
+  const { actionButton, icon, registryEmptyState, registryTable, searchField, switchControl } = prestoComponents;
   const section = document.querySelector("#positions-page");
   const sideActions = document.querySelector("#positions-system-actions");
   const positions = area.id === "hot-dishes" ? demoPositions : [];
@@ -47,8 +47,8 @@ function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabF
     const counter = document.createElement("span");
     counter.className = "area-tab__counter";
     counter.textContent = count;
-    node.append(caption);
-    if (count !== null) node.append(counter);
+    counter.hidden = !count;
+    node.append(caption, counter);
     return node;
   }
 
@@ -69,7 +69,7 @@ function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabF
   panel.setAttribute("aria-labelledby", "positions-tab");
   const controls = document.createElement("div");
   controls.className = "registry__scroll-controls positions-page__controls";
-  const search = searchField({ placeholder: "Найти" });
+  const search = searchField({ placeholder: "Поиск по позициям" });
   search.classList.add("search-field--compact");
   const addPosition = actionButton({ label: "Позиция", graphic: icon("positions-add", 14, 14), variant: "filled" });
   const grouping = area.positionGrouping ?? "none";
@@ -206,17 +206,33 @@ function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabF
   const table = registryTable({ columns, label: "Позиции участка", rows: [], renderRow: renderPositionRow });
   records.append(controls, table);
   panel.append(records);
+  if (!positions.length) {
+    records.hidden = true;
+    panel.append(registryEmptyState({
+      title: "Состав участка",
+      description: "Соберите состав участка и используйте его в выбранных точках продаж. Чтобы добавить позиции, выберите их из каталога или создайте новые.",
+      label: "Добавить позиции",
+      illustration: "positions-empty",
+      size: 300,
+    }));
+  }
   const updateScroll = addRegistryScrollbar(panel, records, {
     label: "Прокрутка таблицы позиций", rowHeight: 38,
   });
   const salesPoints = createSalesPointsPanel(area, (count) => {
-    salesPointsTab.querySelector(".area-tab__counter").textContent = count;
+    const counter = salesPointsTab.querySelector(".area-tab__counter");
+    counter.textContent = count;
+    counter.hidden = count === 0;
     onSalesPointCountChange(count);
   });
   const views = [
     { tab: positionsTab, panel, search, updateScroll },
     { tab: salesPointsTab, ...salesPoints },
   ];
+
+  function focusTarget(view) {
+    return view.search.closest("[hidden]") ? view.tab : view.search;
+  }
 
   function selectView(activeView, updateRoute = true) {
     for (const view of views) {
@@ -237,7 +253,7 @@ function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabF
     view.tab.addEventListener("click", (event) => {
       if (view.tab.getAttribute("aria-selected") === "true") return;
       selectView(view);
-      if (event.detail > 0) view.search.focus({ preventScroll: true });
+      if (event.detail > 0) focusTarget(view).focus({ preventScroll: true });
     });
   }
   tabs.addEventListener("keydown", (event) => {
@@ -293,8 +309,8 @@ function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabF
   activeSlot.append(active);
   sideActions.replaceChildren(
     activeSlot,
-    sideAction("history", "История изменений", icon("positions-history", 23, 19)),
     sideAction("link", "Ссылка", icon("link", 18, 18)),
+    sideAction("history", "История изменений", icon("positions-history", 23, 19)),
     sideAction("edit", "Редактировать участок", icon("positions-edit", 17, 18),
       (event) => areaDialog.open(area, event.currentTarget)),
     sideAction("delete", "Удалить участок", icon("positions-side-delete", 20, 17)),
@@ -309,5 +325,5 @@ function createPositionsPage(area, onActiveChange, onSalesPointCountChange, tabF
   }
 
   updateDetails();
-  return { search: initialView.search, updateDetails };
+  return { focusTarget: focusTarget(initialView), updateDetails };
 }

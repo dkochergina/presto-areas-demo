@@ -14,14 +14,17 @@ const prestoComponents = (() => {
     if (variant) button.classList.add(`action-button--${variant}`);
     button.type = "button";
 
-    const iconSlot = document.createElement("span");
-    iconSlot.className = "action-button__icon";
-    iconSlot.append(graphic);
+    if (graphic) {
+      const iconSlot = document.createElement("span");
+      iconSlot.className = "action-button__icon";
+      iconSlot.append(graphic);
+      button.append(iconSlot);
+    }
 
     const caption = document.createElement("span");
     caption.className = "action-button__caption";
     caption.textContent = label;
-    button.append(iconSlot, caption);
+    button.append(caption);
 
     if (onClick) {
       button.addEventListener("click", onClick);
@@ -77,5 +80,19 @@ const prestoComponents = (() => {
     return table;
   }
 
-  return { actionButton, icon, registryTable, searchField, switchControl };
+  function registryEmptyState({ title, description, label, illustration, size }) {
+    const state = document.createElement("div");
+    state.className = "registry-empty";
+    const copy = document.createElement("div");
+    copy.className = "registry-empty__copy";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const text = document.createElement("p");
+    text.textContent = description;
+    copy.append(heading, text, actionButton({ label, variant: "filled" }));
+    state.append(copy, icon(illustration, size, size));
+    return state;
+  }
+
+  return { actionButton, icon, registryEmptyState, registryTable, searchField, switchControl };
 })();
