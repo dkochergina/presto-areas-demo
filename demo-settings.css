@@ -1,0 +1,113 @@
+:root {
+  --demo-gap: 20px;
+  --demo-settings-width: 320px;
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: var(--workspace-width) var(--demo-settings-width);
+  gap: var(--demo-gap);
+  width: max-content;
+}
+
+.demo-settings {
+  display: flex;
+  flex-direction: column;
+  width: var(--demo-settings-width);
+  height: var(--workspace-height);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.area-dialog { overflow: visible; }
+.area-dialog > .demo-settings { position: absolute; top: 0; left: calc(100% + var(--demo-gap)); }
+
+.demo-settings__device { display: grid; justify-items: start; gap: 6px; padding: 8px 6px; }
+.demo-settings__monitor {
+  display: block;
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: #05121e;
+  box-shadow: 0 0 3px rgb(0 0 0 / 10%);
+}
+
+.demo-settings img { display: block; }
+.demo-settings p { margin: 0; }
+
+.demo-settings__device p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding-left: 6px;
+  color: var(--label);
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: -0.1692px;
+}
+
+.demo-settings__options, .demo-settings__info {
+  padding: 6px;
+  border-radius: 8px;
+  background: #f2f2f2;
+}
+
+.demo-settings__toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36.33px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--label);
+  cursor: pointer;
+}
+
+.demo-settings__toggle .switch-control:checked:not(:hover) {
+  background-image: url("assets/demo-switch-on.svg");
+}
+
+.demo-settings__info { display: grid; gap: 4px; margin-top: auto; }
+.demo-settings__info p { padding: 6px; border-radius: 8px; background: var(--surface); }
+.demo-settings__description { font-size: 12px; line-height: 15px; letter-spacing: -0.1692px; }
+.demo-settings__designer { display: flex; align-items: flex-start; gap: 4px; }
+.demo-settings__designer span { padding-bottom: 2px; }
+
+:is(#areas-toolbar .action-button, .area-row__name[href], .positions-page__toolbar .action-button,
+    .area-dialog__radio:has(input[value="manual"]), .area-dialog__error a[href],
+    .sales-point__filter, .sales-point__more, .sales-point__warning) { position: relative; }
+
+body:has(#demo-marker-toggle:checked) :is(
+  #areas-toolbar .action-button, .area-row__name[href], .positions-page__toolbar .action-button,
+  .area-dialog__confirm, .area-dialog__radio:has(input[value="manual"]), .area-dialog__error a[href],
+  .area-tab[aria-selected="false"], .positions-page__grouping, .sales-point__filter,
+  .sales-point__more, .sales-point__warning, .sales-point:first-child .sales-point__notification
+)::before {
+  position: absolute;
+  z-index: 1;
+  top: var(--interaction-marker-top, 1px);
+  right: var(--interaction-marker-right, -6px);
+  width: 6px;
+  height: 6px;
+  background: url("assets/interaction-marker.svg") center no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.area-row__name[href] { --interaction-marker-top: 0px; --interaction-marker-right: -10px; }
+.positions-page__toolbar .action-button { --interaction-marker-top: 0px; --interaction-marker-right: -8px; }
+.area-dialog__confirm { --interaction-marker-top: 0px; }
+.area-dialog__radio:has(input[value="manual"]) { --interaction-marker-top: 5px; --interaction-marker-right: -9px; }
+.area-dialog__error a[href] { --interaction-marker-top: 1px; --interaction-marker-right: -10px; }
+.area-tab { --interaction-marker-top: 3px; --interaction-marker-right: 4px; }
+.positions-page__grouping { --interaction-marker-top: 3px; }
+.sales-point__filter { --interaction-marker-top: 7px; }
+.sales-point__more { --interaction-marker-top: 0px; --interaction-marker-right: -8px; }
+.sales-point__warning { --interaction-marker-top: 1px; --interaction-marker-right: 24px; }
+.sales-point__notification { --interaction-marker-top: 1px; --interaction-marker-right: 12px; }
+
+body:has(#demo-marker-toggle:checked) :is(
+  .sales-point:has(.sales-point__more) ~ .sales-point .sales-point__more,
+  .sales-point:has(.sales-point__warning:not([hidden])) ~ .sales-point .sales-point__warning
+)::before { display: none; }

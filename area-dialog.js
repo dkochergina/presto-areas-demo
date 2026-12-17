@@ -5,14 +5,21 @@ const areaDialog = (() => {
   const form = dialog.querySelector("form");
   const heading = document.querySelector("#area-dialog-heading");
   const name = document.querySelector("#area-dialog-name");
+  const save = dialog.querySelector(".area-dialog__confirm");
   const minutes = document.querySelector("#area-dialog-minutes");
   const salesPoints = document.querySelector("#area-dialog-sales-points");
   const salesCount = document.querySelector("#area-dialog-sales-count");
   const salesMode = form.elements["sales-points"];
   const error = dialog.querySelector(".area-dialog__error");
   const existingAreaLink = error.querySelector("a");
+  const demoSettings = document.querySelector(".demo-settings");
+  const demoLayout = demoSettings.parentElement;
   let editedArea;
   let returnFocus;
+
+  function updateSaveVisibility() {
+    save.hidden = !name.value.trim();
+  }
 
   function clearDuplicateError() {
     error.hidden = true;
@@ -44,6 +51,7 @@ const areaDialog = (() => {
     editedArea = area;
     heading.textContent = area ? "Редактировать участок" : "Создать участок";
     name.value = area?.name ?? "";
+    updateSaveVisibility();
     minutes.value = area ? (area.minutes ?? "") : 180;
     salesPoints.hidden = Boolean(area);
     salesCount.textContent = demoSalesPoints.length;
@@ -53,12 +61,17 @@ const areaDialog = (() => {
     const field = focusField === "minutes" ? minutes : name;
     name.autofocus = field === name;
     minutes.autofocus = field === minutes;
+    // Keep the demo toggle within the modal's focus scope.
+    dialog.append(demoSettings);
     dialog.showModal();
     field.focus({ preventScroll: true });
     if (field === name) name.setSelectionRange(name.value.length, name.value.length);
   }
 
-  name.addEventListener("input", clearDuplicateError);
+  name.addEventListener("input", () => {
+    updateSaveVisibility();
+    clearDuplicateError();
+  });
   name.addEventListener("blur", validateName);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -89,7 +102,10 @@ const areaDialog = (() => {
     if (existingAreaLink.hasAttribute("href")) dialog.close();
   });
   dialog.querySelector(".area-dialog__close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => returnFocus?.focus({ preventScroll: true }));
+  dialog.addEventListener("close", () => {
+    demoLayout.append(demoSettings);
+    returnFocus?.focus({ preventScroll: true });
+  });
 
   return { open };
 })();

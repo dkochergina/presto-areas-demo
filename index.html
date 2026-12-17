@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="registry-scroll.css">
     <link rel="stylesheet" href="positions.css">
     <link rel="stylesheet" href="sales-points.css">
+    <link rel="stylesheet" href="demo-settings.css">
     <script defer src="components.js"></script>
     <script defer src="area-dialog.js"></script>
     <script defer src="positions-data.js"></script>
@@ -33,39 +34,60 @@
         <feComposite in2="SourceAlpha" operator="in"/>
       </filter>
     </svg>
-    <main class="workspace" aria-label="Участки">
-      <picture class="workspace__sidebar">
-        <source media="(min-resolution: 1.5dppx)" srcset="assets/sidebar@3x.png">
-        <img src="assets/sidebar.png" width="200" height="768" alt="Производство → Участки">
-      </picture>
-      <section class="workspace__content" id="areas-page" aria-label="Список участков">
-        <header class="workspace__toolbar" id="areas-toolbar"></header>
-        <div class="registry" id="areas-registry"></div>
-      </section>
-      <section class="workspace__content positions-page" id="positions-page" aria-label="Карточка участка" hidden></section>
-      <aside class="system-panel" aria-label="Панель действий">
-        <span class="system-panel__item system-panel__presence">
-          <img src="assets/presence.svg" width="32" height="32" alt="">
-        </span>
-        <span class="system-panel__item system-panel__link" id="areas-system-link">
-          <img src="assets/link.svg" width="18" height="18" alt="">
-        </span>
-        <div id="positions-system-actions" hidden></div>
-        <span class="system-panel__item system-panel__phone">
-          <img src="assets/phone.svg" width="16" height="16" alt="">
-        </span>
-        <span class="system-panel__item system-panel__chat">
-          <img src="assets/chat.svg" width="16" height="15" alt="">
-        </span>
-        <span class="system-panel__item system-panel__help"></span>
+    <div class="demo-layout">
+      <main class="workspace" aria-label="Участки">
+        <picture class="workspace__sidebar">
+          <source media="(min-resolution: 1.5dppx)" srcset="assets/sidebar@3x.png">
+          <img src="assets/sidebar.png" width="200" height="768" alt="Производство → Участки">
+        </picture>
+        <section class="workspace__content" id="areas-page" aria-label="Список участков">
+          <header class="workspace__toolbar" id="areas-toolbar"></header>
+          <div class="registry" id="areas-registry"></div>
+        </section>
+        <section class="workspace__content positions-page" id="positions-page" aria-label="Карточка участка" hidden></section>
+        <aside class="system-panel" aria-label="Панель действий">
+          <span class="system-panel__item system-panel__presence">
+            <img src="assets/presence.svg" width="32" height="32" alt="">
+          </span>
+          <span class="system-panel__item system-panel__link" id="areas-system-link">
+            <img src="assets/link.svg" width="18" height="18" alt="">
+          </span>
+          <div id="positions-system-actions" hidden></div>
+          <span class="system-panel__item system-panel__phone">
+            <img src="assets/phone.svg" width="16" height="16" alt="">
+          </span>
+          <span class="system-panel__item system-panel__chat">
+            <img src="assets/chat.svg" width="16" height="15" alt="">
+          </span>
+          <span class="system-panel__item system-panel__help"></span>
+        </aside>
+      </main>
+      <aside class="demo-settings" aria-label="Системная область">
+        <header class="demo-settings__device">
+          <span class="demo-settings__monitor"><img src="assets/demo-monitor.svg" width="16" height="16" alt=""></span>
+          <p><span>1024х768</span><span>монитор</span></p>
+        </header>
+        <div class="demo-settings__options">
+          <label class="demo-settings__toggle">
+            <input id="demo-marker-toggle" class="switch-control" type="checkbox" role="switch" checked>
+            <span>Точки</span>
+          </label>
+        </div>
+        <footer class="demo-settings__info">
+          <p class="demo-settings__description">Участки производства. Создание участков, управление перечнем позиций и настройка точек продаж.</p>
+          <p class="demo-settings__designer">
+            <img src="assets/demo-designer.svg" width="16" height="16" alt="">
+            <span>Кочергина Дарья</span>
+          </p>
+        </footer>
       </aside>
-    </main>
+    </div>
     <dialog class="area-dialog" id="area-dialog" aria-labelledby="area-dialog-heading">
       <form class="area-dialog__surface" novalidate>
         <header class="area-dialog__header">
           <h1 class="area-dialog__heading" id="area-dialog-heading"></h1>
           <div class="area-dialog__commands">
-            <button type="submit" class="area-dialog__confirm" aria-label="Сохранить">
+            <button type="submit" class="area-dialog__confirm" aria-label="Сохранить" hidden>
               <img src="assets/area-dialog-check.svg" width="14" height="11" alt="">
             </button>
             <button type="button" class="area-dialog__close" aria-label="Закрыть"></button>
